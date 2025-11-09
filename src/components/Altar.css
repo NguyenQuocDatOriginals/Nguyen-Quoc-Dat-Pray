@@ -1,0 +1,317 @@
+.altar-container {
+  margin: 20px 0;
+}
+
+.altar {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.incense-burner {
+  position: relative;
+  width: 350px;
+  height: 340px;
+  margin: 0 auto;
+  margin-bottom: -80px;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.incense-burner::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 110px;
+  background: linear-gradient(90deg, 
+    #3d2f21 0%,
+    #4a3728 8%,
+    #654321 20%,
+    #8B4513 50%,
+    #654321 80%,
+    #4a3728 92%,
+    #3d2f21 100%
+  );
+  border-radius: 0 0 8px 8px;
+  box-shadow: 
+    inset 0 10px 20px rgba(0, 0, 0, 0.4),
+    inset 0 -10px 20px rgba(0, 0, 0, 0.3);
+  z-index: 13;
+  border-left: 3px solid #2d2318;
+  border-right: 3px solid #2d2318;
+  border-bottom: 4px solid #2d2318;
+}
+
+.incense-burner::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 25px;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.25) 40%,
+    rgba(0, 0, 0, 0.1) 70%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  z-index: 12;
+  filter: blur(4px);
+}
+
+.ash {
+  display: none;
+}
+
+.incense-sticks {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  z-index: 11;
+}
+
+.incense-stick {
+  position: absolute;
+  bottom: 10px;
+  width: 4px;
+  height: 0;
+  animation: stick-appear 0.8s ease-out forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes stick-appear {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    height: 260px;
+    opacity: 1;
+  }
+}
+
+.stick {
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(180deg, 
+      #654321 0%, 
+      #4a3728 8%, 
+      #3d2f21 92%,
+      #654321 100%
+    );
+  border-radius: 2px;
+  box-shadow: 
+    0 0 3px rgba(0, 0, 0, 0.7),
+    inset 0 0 2px rgba(101, 67, 33, 0.5),
+    -1px 0 1px rgba(0, 0, 0, 0.3),
+    1px 0 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.stick::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 9px;
+  background: linear-gradient(180deg, #FF4500 0%, #DC143C 50%, #8B0000 100%);
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 0 8px rgba(255, 69, 0, 0.9);
+}
+
+.smoke {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 260px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  animation: smoke-appear 0.8s ease-out 0.8s forwards;
+}
+
+@keyframes smoke-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.smoke-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 30px;
+  background: linear-gradient(180deg, 
+    rgba(50, 50, 50, 0.95) 0%,
+    rgba(60, 60, 60, 0.85) 10%,
+    rgba(70, 70, 70, 0.75) 25%,
+    rgba(80, 80, 80, 0.6) 45%,
+    rgba(90, 90, 90, 0.45) 65%,
+    rgba(100, 100, 100, 0.25) 85%,
+    rgba(110, 110, 110, 0) 100%
+  );
+  border-radius: 50%;
+  filter: blur(3px);
+  animation: smoke-rise-realistic 8s ease-out infinite;
+  z-index: 10;
+}
+
+.smoke-particle:nth-child(1) {
+  animation-delay: 0s;
+  left: -1px;
+}
+
+.smoke-particle:nth-child(2) {
+  animation-delay: 2s;
+  left: 1px;
+}
+
+.smoke-particle:nth-child(3) {
+  animation-delay: 4s;
+  left: 0px;
+}
+
+.smoke-particle:nth-child(4) {
+  animation-delay: 1s;
+  left: -0.5px;
+}
+
+.smoke-particle:nth-child(5) {
+  animation-delay: 3s;
+  left: 0.5px;
+}
+
+.smoke-particle:nth-child(6) {
+  animation-delay: 5s;
+  left: 0px;
+}
+
+@keyframes smoke-rise-realistic {
+  0% {
+    transform: translateY(0) translateX(0) scaleY(0.5) scaleX(0.8);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.9;
+  }
+  15% {
+    transform: translateY(-40px) translateX(3px) scaleY(1) scaleX(1.2);
+    opacity: 0.85;
+  }
+  30% {
+    transform: translateY(-80px) translateX(-5px) scaleY(1.4) scaleX(1.8);
+    opacity: 0.7;
+  }
+  45% {
+    transform: translateY(-120px) translateX(8px) scaleY(1.8) scaleX(2.5);
+    opacity: 0.55;
+  }
+  60% {
+    transform: translateY(-160px) translateX(-6px) scaleY(2.2) scaleX(3.2);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translateY(-200px) translateX(10px) scaleY(2.6) scaleX(4);
+    opacity: 0.25;
+  }
+  85% {
+    transform: translateY(-230px) translateX(-8px) scaleY(3) scaleX(4.8);
+    opacity: 0.12;
+  }
+  100% {
+    transform: translateY(-260px) translateX(12px) scaleY(3.4) scaleX(5.5);
+    opacity: 0;
+  }
+}
+
+.glow {
+  display: none;
+}
+
+.lighting-effect {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.flame-particle {
+  position: absolute;
+  width: 12px;
+  height: 20px;
+  background: linear-gradient(180deg, #FFD700 0%, #FF6347 50%, transparent 100%);
+  border-radius: 50% 50% 0 0;
+  animation: flame-flicker 0.6s ease-in-out forwards;
+  filter: blur(1.5px);
+}
+
+@keyframes flame-flicker {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .altar {
+    max-width: 100%;
+  }
+  
+  .incense-burner {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .incense-burner::before {
+    width: 190px;
+    height: 100px;
+  }
+  
+  .incense-burner::after {
+    width: 196px;
+    height: 24px;
+    bottom: 86px;
+  }
+  
+  .incense-stick {
+    bottom: 8px;
+    width: 3px;
+  }
+  
+  .incense-sticks {
+    height: 240px;
+  }
+  
+  @keyframes stick-appear {
+    100% {
+      height: 230px;
+    }
+  }
+}
