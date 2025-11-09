@@ -54,7 +54,7 @@ const PrayerForm = ({ onPray, isLighting }: PrayerFormProps) => {
               Đang thắp nhang...
             </>
           ) : hasSubmitted ? (
-            'Đã thắp nhang'
+            'Đã thắp nhang!'
           ) : (
             'Thắp nhang'
           )}

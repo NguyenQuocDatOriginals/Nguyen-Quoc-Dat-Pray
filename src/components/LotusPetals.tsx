@@ -12,6 +12,7 @@ interface Petal {
   duration: number
   size: number
   rotation: number
+  createdAt: number
 }
 
 const LotusPetals = ({ show }: LotusPetalsProps) => {
@@ -19,30 +20,37 @@ const LotusPetals = ({ show }: LotusPetalsProps) => {
 
   useEffect(() => {
     if (show) {
+      const now = Date.now()
       const initialPetals: Petal[] = Array.from({ length: 200 }, (_, i) => ({
-        id: Date.now() + i,
+        id: now + i,
         left: Math.random() * 100,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 2,
         size: 20 + Math.random() * 20,
-        rotation: Math.random() * 360
+        rotation: Math.random() * 360,
+        createdAt: now
       }))
       
       setPetals(initialPetals)
 
       const interval = setInterval(() => {
+        const currentTime = Date.now()
         const newPetals: Petal[] = Array.from({ length: 10 }, (_, i) => ({
-          id: Date.now() + Math.random() + i,
+          id: currentTime + Math.random() + i,
           left: Math.random() * 100,
           delay: 0,
           duration: 3 + Math.random() * 2,
           size: 20 + Math.random() * 20,
-          rotation: Math.random() * 360
+          rotation: Math.random() * 360,
+          createdAt: currentTime
         }))
         
         setPetals(prev => {
-          const updated = [...prev, ...newPetals]
-          return updated.length > 300 ? updated.slice(-300) : updated
+          const filtered = prev.filter(petal => {
+            const age = (currentTime - petal.createdAt) / 1000
+            return age < (petal.delay + petal.duration + 1)
+          })
+          return [...filtered, ...newPetals]
         })
       }, 250)
 
